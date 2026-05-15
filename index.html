@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Корпоративная кибербезопасность</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            max-width: 150px;
+            max-height: 150px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-next {
+            background: #667eea;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-next:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-prev {
+            background: #6c757d;
+            color: white;
+            padding: 12px 30px;
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-prev:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-container.active {
+            display: block;
+        }
+
+        .score-display {
+            font-size: 48px;
+            color: #667eea;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+
+        .rating-display {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .rating-text {
+            font-size: 24px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .rating-description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .results-details {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn-restart {
+            background: #28a745;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+        }
+
+        .btn-restart:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .start-screen.hidden {
+            display: none;
+        }
+
+        .btn-start {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .btn-start:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .author-info {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .author-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .question-text {
+                font-size: 16px;
+            }
+
+            .score-display {
+                font-size: 36px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .logo {
+                max-width: 120px;
+                max-height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Стартовый экран -->
+        <div class="start-screen" id="startScreen">
+            <div class="header">
+                <div class="logo-container">
+                    <svg class="logo" viewBox="0 0 595.3 841.9" xmlns="http://www.w3.org/2000/svg">
+                        <style>
+                            .st0{fill:#031CFF;}
+                            .st1{fill:#FF0000;}
+                        </style>
+                        <path class="st0" d="M277.2,263c-14.6,0-28.6,0-43.6,0c0,4.5,0.7,9.2-0.1,13.7c-2.8,15.9,3,27.9,15.6,37.3
+                            c3.7,2.8,6.7,6.5,9.9,9.8c5.1,5.2,5.4,11.5,0.5,16.8c-5.6,6.1-11.4,12.1-17.4,17.9c-4.9,4.7-11.1,4.3-14.9-0.5
+                            c-3.6-4.5-2.6-10.2,2.4-14.5c3.9-3.3,7.5-7,11.4-10.7c-7.7-7.8-14.8-15.2-22.2-22.3c-3.7-3.6-5.8-7.4-5.7-12.7
+                            c0.2-14.2,0-28.3,0.1-42.5c0-8.9,4.2-13,13.3-13c24.3,0,48.7,0,73,0c5.2,0,9.5,1.7,11.7,6.8c2.2,4.9-0.5,8.4-3.6,11.5
+                            c-7.6,7.5-15.3,14.8-23.9,23.1c8.5,8.2,16.3,15.7,24,23.2c2.7,2.7,5.4,5.4,8.1,8.2c4.1,4.4,4.1,9.9,0,13.8
+                            c-4.2,4-8.6,4.1-13.1-0.3c-12.1-11.9-24.2-23.9-36.1-36c-6-6.1-5.7-11.7,0.1-17.9c3.3-3.5,6.7-6.9,10-10.4
+                            C276.7,264.1,276.8,263.9,277.2,263z"/>
+                        <path class="st1" d="M273,332.3c-1.5-1.6-2.6-3-3.9-4.3c-8.9-9-17.9-17.9-26.8-26.8c-4.1-4.1-4.4-9.5-0.9-13.4
+                            c4-4.6,8.8-5,13.5-0.5c12.4,12.1,24.7,24.3,36.7,36.7c6,6.2,5.5,11.2-0.5,17.3c-3.3,3.3-6.6,6.6-9.8,9.9c-0.2,0.2-0.3,0.6-0.8,1.4
+                            c14.6,0,28.8,0,43.7,0c0-11.2,0.1-22.4-0.1-33.7c0-1.2-1.4-2.6-2.4-3.6c-7.6-7.7-15.3-15.3-22.8-23.1c-6-6.1-6-11.1-0.1-17.3
+                            c5.5-5.8,11-11.6,16.7-17.2c4.8-4.8,10.6-4.7,14.9,0c3.9,4.3,3.3,9.5-1.5,14.1c-3.9,3.8-7.7,7.7-11.5,11.6
+                            c7.4,7.6,15,14.8,22,22.6c2.6,2.9,5.2,7,5.4,10.7c0.5,15.1,0.2,30.3,0,45.5c0,4.9-2.1,8.7-6.8,10.6c-1.6,0.6-3.5,0.9-5.3,0.9
+                            c-24.8,0.1-49.6,0-74.5,0.1c-5.1,0-9.1-1.7-11.3-6.6c-2.3-5,0.4-8.6,3.7-11.9c6.1-6.1,12.3-12.2,18.4-18.3
+                            C270.1,335.5,271.4,334,273,332.3z"/>
+                    </svg>
+                </div>
+                <h1>Корпоративная кибербезопасность</h1>
+                <p class="subtitle">Проверьте ваши знания</p>
+            </div>
+            <p style="color: #666; font-size: 16px; line-height: 1.6;">
+                Этот тест состоит из 10 вопросов по основным аспектам корпоративной кибербезопасности. 
+                Каждый правильный ответ принесет вам 10 баллов. В конце теста вы получите оценку и рекомендации.
+            </p>
+
+            <button class="btn-start" onclick="startTest()">Начать тест</button>
+        </div>
+
+        <!-- Контейнер теста -->
+        <div id="testContainer" style="display: none;">
+            <div class="header">
+                <div class="logo-container">
+                    <svg class="logo" viewBox="0 0 595.3 841.9" xmlns="http://www.w3.org/2000/svg">
+                        <style>
+                            .st0{fill:#031CFF;}
+                            .st1{fill:#FF0000;}
+                        </style>
+                        <path class="st0" d="M277.2,263c-14.6,0-28.6,0-43.6,0c0,4.5,0.7,9.2-0.1,13.7c-2.8,15.9,3,27.9,15.6,37.3
+                            c3.7,2.8,6.7,6.5,9.9,9.8c5.1,5.2,5.4,11.5,0.5,16.8c-5.6,6.1-11.4,12.1-17.4,17.9c-4.9,4.7-11.1,4.3-14.9-0.5
+                            c-3.6-4.5-2.6-10.2,2.4-14.5c3.9-3.3,7.5-7,11.4-10.7c-7.7-7.8-14.8-15.2-22.2-22.3c-3.7-3.6-5.8-7.4-5.7-12.7
+                            c0.2-14.2,0-28.3,0.1-42.5c0-8.9,4.2-13,13.3-13c24.3,0,48.7,0,73,0c5.2,0,9.5,1.7,11.7,6.8c2.2,4.9-0.5,8.4-3.6,11.5
+                            c-7.6,7.5-15.3,14.8-23.9,23.1c8.5,8.2,16.3,15.7,24,23.2c2.7,2.7,5.4,5.4,8.1,8.2c4.1,4.4,4.1,9.9,0,13.8
+                            c-4.2,4-8.6,4.1-13.1-0.3c-12.1-11.9-24.2-23.9-36.1-36c-6-6.1-5.7-11.7,0.1-17.9c3.3-3.5,6.7-6.9,10-10.4
+                            C276.7,264.1,276.8,263.9,277.2,263z"/>
+                        <path class="st1" d="M273,332.3c-1.5-1.6-2.6-3-3.9-4.3c-8.9-9-17.9-17.9-26.8-26.8c-4.1-4.1-4.4-9.5-0.9-13.4
+                            c4-4.6,8.8-5,13.5-0.5c12.4,12.1,24.7,24.3,36.7,36.7c6,6.2,5.5,11.2-0.5,17.3c-3.3,3.3-6.6,6.6-9.8,9.9c-0.2,0.2-0.3,0.6-0.8,1.4
+                            c14.6,0,28.8,0,43.7,0c0-11.2,0.1-22.4-0.1-33.7c0-1.2-1.4-2.6-2.4-3.6c-7.6-7.7-15.3-15.3-22.8-23.1c-6-6.1-6-11.1-0.1-17.3
+                            c5.5-5.8,11-11.6,16.7-17.2c4.8-4.8,10.6-4.7,14.9,0c3.9,4.3,3.3,9.5-1.5,14.1c-3.9,3.8-7.7,7.7-11.5,11.6
+                            c7.4,7.6,15,14.8,22,22.6c2.6,2.9,5.2,7,5.4,10.7c0.5,15.1,0.2,30.3,0,45.5c0,4.9-2.1,8.7-6.8,10.6c-1.6,0.6-3.5,0.9-5.3,0.9
+                            c-24.8,0.1-49.6,0-74.5,0.1c-5.1,0-9.1-1.7-11.3-6.6c-2.3-5,0.4-8.6,3.7-11.9c6.1-6.1,12.3-12.2,18.4-18.3
+                            C270.1,335.5,271.4,334,273,332.3z"/>
+                    </svg>
+                </div>
+                <h1>Корпоративная кибербезопасность</h1>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <div class="buttons">
+                <button class="btn-prev" id="btnPrev" onclick="previousQuestion()" disabled>← Назад</button>
+                <button class="btn-next" id="btnNext" onclick="nextQuestion()">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Экран результатов -->
+        <div class="results-container" id="resultsContainer">
+            <div class="header">
+                <div class="logo-container">
+                    <svg class="logo" viewBox="0 0 595.3 841.9" xmlns="http://www.w3.org/2000/svg">
+                        <style>
+                            .st0{fill:#031CFF;}
+                            .st1{fill:#FF0000;}
+                        </style>
+                        <path class="st0" d="M277.2,263c-14.6,0-28.6,0-43.6,0c0,4.5,0.7,9.2-0.1,13.7c-2.8,15.9,3,27.9,15.6,37.3
+                            c3.7,2.8,6.7,6.5,9.9,9.8c5.1,5.2,5.4,11.5,0.5,16.8c-5.6,6.1-11.4,12.1-17.4,17.9c-4.9,4.7-11.1,4.3-14.9-0.5
+                            c-3.6-4.5-2.6-10.2,2.4-14.5c3.9-3.3,7.5-7,11.4-10.7c-7.7-7.8-14.8-15.2-22.2-22.3c-3.7-3.6-5.8-7.4-5.7-12.7
+                            c0.2-14.2,0-28.3,0.1-42.5c0-8.9,4.2-13,13.3-13c24.3,0,48.7,0,73,0c5.2,0,9.5,1.7,11.7,6.8c2.2,4.9-0.5,8.4-3.6,11.5
+                            c-7.6,7.5-15.3,14.8-23.9,23.1c8.5,8.2,16.3,15.7,24,23.2c2.7,2.7,5.4,5.4,8.1,8.2c4.1,4.4,4.1,9.9,0,13.8
+                            c-4.2,4-8.6,4.1-13.1-0.3c-12.1-11.9-24.2-23.9-36.1-36c-6-6.1-5.7-11.7,0.1-17.9c3.3-3.5,6.7-6.9,10-10.4
+                            C276.7,264.1,276.8,263.9,277.2,263z"/>
+                        <path class="st1" d="M273,332.3c-1.5-1.6-2.6-3-3.9-4.3c-8.9-9-17.9-17.9-26.8-26.8c-4.1-4.1-4.4-9.5-0.9-13.4
+                            c4-4.6,8.8-5,13.5-0.5c12.4,12.1,24.7,24.3,36.7,36.7c6,6.2,5.5,11.2-0.5,17.3c-3.3,3.3-6.6,6.6-9.8,9.9c-0.2,0.2-0.3,0.6-0.8,1.4
+                            c14.6,0,28.8,0,43.7,0c0-11.2,0.1-22.4-0.1-33.7c0-1.2-1.4-2.6-2.4-3.6c-7.6-7.7-15.3-15.3-22.8-23.1c-6-6.1-6-11.1-0.1-17.3
+                            c5.5-5.8,11-11.6,16.7-17.2c4.8-4.8,10.6-4.7,14.9,0c3.9,4.3,3.3,9.5-1.5,14.1c-3.9,3.8-7.7,7.7-11.5,11.6
+                            c7.4,7.6,15,14.8,22,22.6c2.6,2.9,5.2,7,5.4,10.7c0.5,15.1,0.2,30.3,0,45.5c0,4.9-2.1,8.7-6.8,10.6c-1.6,0.6-3.5,0.9-5.3,0.9
+                            c-24.8,0.1-49.6,0-74.5,0.1c-5.1,0-9.1-1.7-11.3-6.6c-2.3-5,0.4-8.6,3.7-11.9c6.1-6.1,12.3-12.2,18.4-18.3
+                            C270.1,335.5,271.4,334,273,332.3z"/>
+                    </svg>
+                </div>
+                <h1>Результаты теста</h1>
+            </div>
+
+            <div class="score-display" id="scoreDisplay">0/100</div>
+            <div class="rating-display" id="ratingDisplay"></div>
+            <div class="rating-text" id="ratingText"></div>
+            <div class="rating-description" id="ratingDescription"></div>
+
+            <div class="results-details">
+                <p id="correctAnswers" style="color: #28a745; font-weight: 600; margin-bottom: 10px;"></p>
+                <p id="feedbackText" style="color: #666;"></p>
+            </div>
+
+            <button class="btn-restart" onclick="restartTest()">Пройти тест снова</button>
+
+            <div class="author-info">
+                <p>Создатель теста:</p>
+                <p class="author-name">Голуб Артём Юрьевич</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Что такое социальная инженерия в контексте кибербезопасности?",
+                options: [
+                    { text: "Взлом компьютера через интернет", correct: false },
+                    { text: "Манипулирование людьми для получения конфиденциальной информации", correct: true },
+                    { text: "Установка антивируса на компьютер", correct: false },
+                    { text: "Резервное копирование данных", correct: false }
+                ]
+            },
+            {
+                question: "Какой тип пароля считается наиболее безопасным?",
+                options: [
+                    { text: "123456", correct: false },
+                    { text: "Дата рождения", correct: false },
+                    { text: "Комбинация прописных, строчных букв, цифр и символов (не менее 12 символов)", correct: true },
+                    { text: "Последовательность букв алфавита", correct: false }
+                ]
+            },
+            {
+                question: "Что означает аббревиатура VPN?",
+                options: [
+                    { text: "Very Personal Network", correct: false },
+                    { text: "Virtual Private Network", correct: true },
+                    { text: "Valuable Protection Network", correct: false },
+                    { text: "Virus Prevention Network", correct: false }
+                ]
+            },
+            {
+                question: "Какой фактор является наиболее распространенной причиной взломов?",
+                options: [
+                    { text: "Ошибки программистов", correct: false },
+                    { text: "Человеческая ошибка и социальная инженерия", correct: true },
+                    { text: "Слабые серверы", correct: false },
+                    { text: "Старые версии ОС", correct: false }
+                ]
+            },
+            {
+                question: "Что такое фишинг?",
+                options: [
+                    { text: "Рыболовный спорт", correct: false },
+                    { text: "Попытка выдачи себя за надежное лицо для кража информации по электронной почте", correct: true },
+                    { text: "Сбой в интернет-соединении", correct: false },
+                    { text: "Автоматическое обновление программ", correct: false }
+                ]
+            },
+            {
+                question: "Как часто рекомендуется менять пароли в организации?",
+                options: [
+                    { text: "Один раз в год", correct: false },
+                    { text: "Один раз в месяц", correct: true },
+                    { text: "Один раз в 5 лет", correct: false },
+                    { text: "Никогда не менять", correct: false }
+                ]
+            },
+            {
+                question: "Что такое двухфакторная аутентификация?",
+                options: [
+                    { text: "Использование двух паролей", correct: false },
+                    { text: "Верификация личности через два различных способа (пароль + код)", correct: true },
+                    { text: "Два компьютера для работы", correct: false },
+                    { text: "Две учетные записи в системе", correct: false }
+                ]
+            },
+            {
+                question: "Что делать, если вы получили подозрительное письмо от вашего банка?",
+                options: [
+                    { text: "Сразу перейти по ссылке и подтвердить данные", correct: false },
+                    { text: "Позвонить в банк по номеру из письма", correct: false },
+                    { text: "Игнорировать письмо", correct: false },
+                    { text: "Позвонить в банк по номеру с официального сайта для проверки", correct: true }
+                ]
+            },
+            {
+                question: "Какова роль корпоративного файрвола?",
+                options: [
+                    { text: "Защита от пожара в офисе", correct: false },
+                    { text: "Фильтрация трафика и предотвращение несанкционированного доступа", correct: true },
+                    { text: "Очистка жесткого диска", correct: false },
+                    { text: "Ускорение интернет-соединения", correct: false }
+                ]
+            },
+            {
+                question: "Что такое резервная копия и почему она важна?",
+                options: [
+                    { text: "Дополнительный жесткий диск", correct: false },
+                    { text: "Копия данных для восстановления в случае потери или повреждения оригинала", correct: true },
+                    { text: "Вспомогательный пароль", correct: false },
+                    { text: "Программа для очистки кэша", correct: false }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = [];
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('testContainer').style.display = 'block';
+            renderQuestions();
+            showQuestion(0);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const div = document.createElement('div');
+                div.className = 'question-container';
+                div.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                q.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <div class="option">
+                            <input type="radio" name="question-${index}" value="${optIndex}" 
+                                   id="option-${index}-${optIndex}"
+                                   onchange="recordAnswer(${index}, ${optIndex})">
+                            <label for="option-${index}-${optIndex}">${option.text}</label>
+                        </div>
+                    `;
+                });
+
+                div.innerHTML = `
+                    <div class="question-number">Вопрос ${index + 1} из ${questions.length}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function recordAnswer(questionIndex, optionIndex) {
+            answers[questionIndex] = optionIndex;
+            const selected = questions[questionIndex].options[optionIndex];
+            if (selected.correct && !answers[questionIndex + 1000]) {
+                score += 10;
+                answers[questionIndex + 1000] = true;
+            }
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question-container').forEach((q, i) => {
+                q.classList.remove('active');
+                if (i === index) {
+                    q.classList.add('active');
+                }
+            });
+
+            updateProgressBar();
+            updateButtons();
+
+            if (answers[index] !== undefined) {
+                const radio = document.querySelector(`input[name="question-${index}"][value="${answers[index]}"]`);
+                if (radio) {
+                    radio.checked = true;
+                }
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateButtons() {
+            document.getElementById('btnPrev').disabled = currentQuestion === 0;
+            document.getElementById('btnNext').textContent = 
+                currentQuestion === questions.length - 1 ? 'Завершить →' : 'Далее →';
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                finishTest();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function finishTest() {
+            document.getElementById('testContainer').style.display = 'none';
+            document.getElementById('resultsContainer').classList.add('active');
+            showResults();
+        }
+
+        function showResults() {
+            const percentage = score;
+            let rating, ratingEmoji, description;
+
+            if (percentage >= 90) {
+                rating = "Отлично! 🌟";
+                ratingEmoji = "⭐⭐⭐⭐⭐";
+                description = "Вы продемонстрировали отличное знание основ корпоративной кибербезопасности. Рекомендуем продолжить повышение квалификации и следить за новыми тенденциями в области безопасности.";
+            } else if (percentage >= 70) {
+                rating = "Хорошо! 👍";
+                ratingEmoji = "⭐⭐⭐⭐";
+                description = "У вас хороший уровень знаний в области кибербезопасности. Рекомендуем пройти дополнительное обучение по некоторым аспектам безопасности.";
+            } else if (percentage >= 50) {
+                rating = "Удовлетворительно 📚";
+                ratingEmoji = "⭐⭐⭐";
+                description = "Вы обладаете базовыми знаниями о кибербезопасности, но рекомендуем более внимательно изучить основные концепции и практики безопасности.";
+            } else {
+                rating = "Нужно улучшить 🚀";
+                ratingEmoji = "⭐⭐";
+                description = "Рекомендуем пройти полный курс обучения по корпоративной кибербезопасности и ознакомиться с основными принципами защиты информации.";
+            }
+
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (answers[index] !== undefined && q.options[answers[index]].correct) {
+                    correctCount++;
+                }
+            });
+
+            document.getElementById('scoreDisplay').textContent = `${percentage}/100`;
+            document.getElementById('ratingDisplay').textContent = ratingEmoji;
+            document.getElementById('ratingText').textContent = rating;
+            document.getElementById('ratingDescription').textContent = description;
+            document.getElementById('correctAnswers').textContent = `Правильных ответов: ${correctCount} из ${questions.length}`;
+            document.getElementById('feedbackText').textContent = `Вы набрали ${percentage} баллов из 100`;
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            score = 0;
+            answers = [];
+            document.getElementById('startScreen').classList.remove('hidden');
+            document.getElementById('testContainer').style.display = 'none';
+            document.getElementById('resultsContainer').classList.remove('active');
+        }
+
+        // Инициализация при загрузке страницы
+        updateButtons();
+    </script>
+</body>
+</html>
